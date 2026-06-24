@@ -7,7 +7,7 @@ import ghazimoradi.soheil.cryptoapp.data.repositories.DetailRepository
 import ghazimoradi.soheil.cryptoapp.ui.fragments.detail.DetailIntent
 import ghazimoradi.soheil.cryptoapp.ui.fragments.detail.DetailIntent.CallCoinDetail
 import ghazimoradi.soheil.cryptoapp.utils.base.BaseState
-import ghazimoradi.soheil.cryptoapp.utils.base.BaseState.Idle
+import ghazimoradi.soheil.cryptoapp.utils.base.BaseState.*
 import ghazimoradi.soheil.cryptoapp.utils.base.BaseState.Detail.LoadCoinDetail
 import ghazimoradi.soheil.cryptoapp.utils.network.ErrorResponse
 import kotlinx.coroutines.channels.Channel
@@ -39,7 +39,7 @@ class DetailViewModel @Inject constructor(
     }
 
     private fun fetchingCoinDetail(id: String) = viewModelScope.launch {
-        _state.emit(BaseState.Loading)
+        _state.emit(Loading)
         val response = repository.getCoinDetail(id)
         if (response.isSuccessful) {
             response.body()?.let {

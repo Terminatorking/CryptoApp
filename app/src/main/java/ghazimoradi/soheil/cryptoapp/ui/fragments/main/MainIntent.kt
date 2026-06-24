@@ -5,5 +5,5 @@ sealed class MainIntent {
     object CallSupportedCurrencies : MainIntent()
     object CallCoinsMarkets : MainIntent()
     data class CallCoinPrice(val id: String, val currency: String) : MainIntent()
-    data class NavigateToDetail(val id: String) : MainIntent()
+    data class NavigateToDetailMain(val id: String) : MainIntent()
 }

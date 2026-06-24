@@ -1,0 +1,110 @@
+package ghazimoradi.soheil.cryptoapp.viewmodels
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import ghazimoradi.soheil.cryptoapp.data.repositories.MainRepository
+import ghazimoradi.soheil.cryptoapp.ui.fragments.main.MainIntent
+import ghazimoradi.soheil.cryptoapp.ui.fragments.main.MainIntent.*
+import ghazimoradi.soheil.cryptoapp.utils.base.BaseState
+import ghazimoradi.soheil.cryptoapp.utils.base.BaseState.*
+import ghazimoradi.soheil.cryptoapp.utils.base.BaseState.Main.*
+import ghazimoradi.soheil.cryptoapp.utils.network.ErrorResponse
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.consumeAsFlow
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class MainViewModel @Inject constructor(
+    private val repository: MainRepository
+) : ViewModel() {
+    val intentChannel = Channel<MainIntent>()
+
+    private val _state = MutableStateFlow<BaseState>(Idle)
+    val state: StateFlow<BaseState> get() = _state
+
+    init {
+        handleIntents()
+    }
+
+    private fun handleIntents() = viewModelScope.launch {
+        intentChannel.consumeAsFlow().collect { intent ->
+            when (intent) {
+                is CallCoinsList -> fetchingCoinsList()
+                is CallSupportedCurrencies -> fetchingSupportedCurrencies()
+                is CallCoinPrice -> fetchingCoinPrice(intent.id, intent.currency)
+                is CallCoinsMarkets -> fetchingCoinsMarkets()
+                is NavigateToDetailMain -> navigateToDetail(intent.id)
+            }
+        }
+    }
+
+    private fun fetchingCoinsList() = viewModelScope.launch {
+        val response = repository.getCoinsList()
+        if (response.isSuccessful) {
+            response.body()?.let {
+                LoadCoinsList(it)
+            }?.let {
+                _state.emit(it)
+            }
+        } else {
+            val error = ErrorResponse(response).generateResponse()
+            _state.emit(error)
+        }
+    }
+
+    private fun fetchingSupportedCurrencies() = viewModelScope.launch {
+        val response = repository.getSupportedCurrencies()
+        if (response.isSuccessful) {
+            response.body()?.let {
+                LoadSupportedCurrencies(it)
+            }?.let {
+                _state.emit(it)
+            }
+        } else {
+            val error = ErrorResponse(response).generateResponse()
+            _state.emit(error)
+        }
+    }
+
+    private fun fetchingCoinPrice(id: String, currency: String) = viewModelScope.launch {
+        _state.emit(LoadingCoinPrice)
+        val response = repository.getCoinPrice(id, currency)
+        if (response.isSuccessful) {
+            val responseData = response.body()
+            responseData?.let {
+                val coinInfo = it[id]?.get(currency)
+                coinInfo?.let { info ->
+                    LoadCoinPrice(info)
+                }?.let { price ->
+                    _state.emit(price)
+                }
+            }
+        } else {
+            val error = ErrorResponse(response).generateResponse()
+            _state.emit(error)
+        }
+    }
+
+    private fun fetchingCoinsMarkets() = viewModelScope.launch {
+        _state.emit(Loading)
+        val response = repository.getCoinsMarkets()
+        if (response.isSuccessful) {
+            response.body()?.let {
+                LoadCoinsMarkets(it)
+            }?.let {
+                _state.emit(it)
+            }
+        } else {
+            val error = ErrorResponse(response).generateResponse()
+            _state.emit(error)
+        }
+    }
+
+    private fun navigateToDetail(id: String) = viewModelScope.launch {
+        _state.emit(NavigateToDetail(id))
+    }
+}
