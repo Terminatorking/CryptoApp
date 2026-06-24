@@ -1,11 +1,11 @@
 package ghazimoradi.soheil.cryptoapp.ui.activity
 
-import android.graphics.Color
+import android.graphics.Color.TRANSPARENT
 import android.os.Bundle
 import android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS
-import androidx.navigation.fragment.NavHostFragment
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat.Type.systemBars
 import dagger.hilt.android.AndroidEntryPoint
-import ghazimoradi.soheil.cryptoapp.R.id.navHost
 import ghazimoradi.soheil.cryptoapp.databinding.ActivityMainBinding
 import ghazimoradi.soheil.cryptoapp.utils.base.BaseActivity
 
@@ -15,8 +15,7 @@ class MainActivity : BaseActivity() {
     private var _binding: ActivityMainBinding? = null
     private val binding get() = _binding!!
 
-    private lateinit var navHostFragment: NavHostFragment
-
+    @Suppress("Deprecation")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         _binding = ActivityMainBinding.inflate(layoutInflater)
@@ -31,15 +30,9 @@ class MainActivity : BaseActivity() {
         //Status bar Transparent
         window.apply {
             addFlags(FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            statusBarColor = Color.TRANSPARENT
+            statusBarColor = TRANSPARENT
+            navigationBarColor = TRANSPARENT
         }
-
-        navHostFragment = supportFragmentManager.findFragmentById(navHost) as NavHostFragment
-
-    }
-
-    override fun onNavigateUp(): Boolean {
-        return navHostFragment.navController.navigateUp() || super.onNavigateUp()
     }
 
     override fun onDestroy() {
