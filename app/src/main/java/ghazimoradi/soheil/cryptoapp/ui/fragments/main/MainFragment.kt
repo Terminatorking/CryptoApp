@@ -42,6 +42,8 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setupRecyclerView()
+
         doWorkOnLifecycle {
             if (isNetworkAvailable) {
                 mainViewModel.sendIntent(CallCoinsList)
@@ -51,6 +53,17 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
         }
 
         handleUi()
+    }
+
+    private fun setupRecyclerView() {
+        val layoutManager = GridLayoutManager(requireContext(), 2)
+        binding.coinsMarketList.setupRecyclerview(layoutManager, coinsAdapter)
+
+        coinsAdapter.setOnItemClickListener {
+            doWorkOnLifecycle {
+                mainViewModel.sendIntent(NavigateToDetailMain(it.id!!))
+            }
+        }
     }
 
     private fun handleUi() {
@@ -88,7 +101,9 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
         data.forEach { coinsName.add(it.name) }
 
         val coinsAdapter = ArrayAdapter(
-            requireContext(), dropdown_menu_popup_item, coinsName
+            requireContext(),
+            dropdown_menu_popup_item,
+            coinsName,
         )
 
         binding.fromCoinAutoTxt.apply {
@@ -108,7 +123,7 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
         val coinsAdapter = ArrayAdapter(
             requireContext(),
             dropdown_menu_popup_item,
-            coinsName
+            coinsName,
         )
 
         binding.toCoinAutoTxt.apply {
@@ -132,16 +147,7 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
     private fun initCoinsMarketRecyclerView(coinsMarkets: ResponseCoinsMarket) {
         binding.apply {
             coinsMarketLoading.isVisible = false
-
             coinsAdapter.setData(coinsMarkets)
-            val layoutManager = GridLayoutManager(requireContext(), 2)
-            coinsMarketList.setupRecyclerview(layoutManager, coinsAdapter)
-
-            coinsAdapter.setOnItemClickListener {
-                doWorkOnLifecycle {
-                    mainViewModel.sendIntent(NavigateToDetailMain(it.id!!))
-                }
-            }
         }
     }
 

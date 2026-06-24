@@ -45,10 +45,6 @@ class CoinsAdapter(private val context: Context) : Adapter<CoinsAdapter.CoinsVie
 
     override fun getItemCount(): Int = items.size
 
-    override fun getItemViewType(position: Int) = position
-
-    override fun getItemId(position: Int) = position.toLong()
-
     inner class CoinsViewModel(private val binding: ItemCoinsMarketBinding) : ViewHolder(binding.root) {
         @SuppressLint("SetTextI18n")
         fun bindData(model: ResponseCoinsMarketItem) {
@@ -64,11 +60,11 @@ class CoinsAdapter(private val context: Context) : Adapter<CoinsAdapter.CoinsVie
                         gradientFillColors = intArrayOf(chartColorAlpha(it), TRANSPARENT)
                         lineColor = chartColorLine(it)
                     }
-                    animation.duration = 800
+                    // Optimize: Use show() instead of animate() to avoid lag during scroll
                     val charData = model.sparklineIn7d?.price?.dropLast(100).doublePairs()
                     if (charData.isNotEmpty()) {
                         isVisible = true
-                        animate(charData)
+                        show(charData)
                     } else {
                         isVisible = false
                     }
