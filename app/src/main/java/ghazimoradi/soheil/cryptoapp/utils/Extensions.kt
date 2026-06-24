@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.view.View
 import android.widget.ImageView
+import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat.getInsetsController
 import androidx.core.view.isVisible
@@ -79,3 +80,5 @@ fun List<Double?>?.doublePairs(): List<Pair<String, Float>> {
 fun Double.showTwoDecimal(): String {
     return DecimalFormat("##.##").format(this)
 }
+
+fun Context.getColorResource(@ColorRes color: Int) = ContextCompat.getColor(this, color)
