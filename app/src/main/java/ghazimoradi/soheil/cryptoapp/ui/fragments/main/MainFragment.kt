@@ -74,7 +74,7 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
                         is Idle -> {}
 
                         is Loading -> {
-                            coinsMarketLoading.isVisible = true
+                            coinsMarketLoading.isVisible(true,coinsMarketList)
                         }
 
                         is Error -> {
@@ -146,7 +146,7 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
 
     private fun initCoinsMarketRecyclerView(coinsMarkets: ResponseCoinsMarket) {
         binding.apply {
-            coinsMarketLoading.isVisible = false
+            coinsMarketLoading.isVisible(false,coinsMarketList)
             coinsAdapter.setData(coinsMarkets)
         }
     }
