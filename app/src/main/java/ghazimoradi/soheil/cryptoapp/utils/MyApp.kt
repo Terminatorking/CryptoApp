@@ -1,4 +1,4 @@
-package ghazimoradi.soheil.cryptoapp
+package ghazimoradi.soheil.cryptoapp.utils
 
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
