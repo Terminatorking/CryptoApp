@@ -21,13 +21,17 @@ import javax.inject.Inject
 class DetailViewModel @Inject constructor(
     private val repository: DetailRepository
 ) : ViewModel() {
-    val intentChannel = Channel<DetailIntent>()
+    private val intentChannel = Channel<DetailIntent>()
 
     private val _state = MutableStateFlow<BaseState>(Idle)
     val state: StateFlow<BaseState> get() = _state
 
     init {
         handleIntents()
+    }
+
+    fun sendIntent(intent: DetailIntent) = viewModelScope.launch {
+        intentChannel.send(intent)
     }
 
     private fun handleIntents() = viewModelScope.launch {

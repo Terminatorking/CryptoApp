@@ -7,21 +7,18 @@ import android.view.View
 import android.widget.ImageView
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
-import androidx.core.view.WindowCompat.getInsetsController
 import androidx.core.view.isVisible
-import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle.State.CREATED
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import coil.request.CachePolicy
 import com.google.android.material.snackbar.Snackbar
 import ghazimoradi.soheil.cryptoapp.R.drawable.placeholder
+import kotlinx.coroutines.launch
 import java.text.DecimalFormat
-
-fun FragmentActivity.setStatusBarIconsColor(isDark: Boolean) {
-    getInsetsController(this.window, this.window.decorView).apply {
-        isAppearanceLightStatusBars = isDark
-    }
-}
 
 fun View.showSnackBar(message: String, duration: Int = Snackbar.LENGTH_SHORT) {
     Snackbar.make(this, message, duration).show()
@@ -82,3 +79,11 @@ fun Double.showTwoDecimal(): String {
 }
 
 fun Context.getColorResource(@ColorRes color: Int) = ContextCompat.getColor(this, color)
+
+fun Fragment.doWorkOnLifecycle(
+    work: suspend () -> Unit
+) = this.viewLifecycleOwner.lifecycleScope.launch {
+    repeatOnLifecycle(CREATED) {
+        work.invoke()
+    }
+}
