@@ -3035,129 +3035,129 @@ data class ResponseDetail(
 
         data class TotalVolume(
             @SerializedName("aed")
-            val aed: Long?, // 88857231374
+            val aed: Double?, // 88857231374
             @SerializedName("ars")
-            val ars: Long?, // 19613301505302
+            val ars: Double?, // 19613301505302
             @SerializedName("aud")
-            val aud: Long?, // 35810107786
+            val aud: Double?, // 35810107786
             @SerializedName("bch")
-            val bch: Long?, // 92115785
+            val bch: Double?, // 92115785
             @SerializedName("bdt")
-            val bdt: Long?, // 2657246133558
+            val bdt: Double?, // 2657246133558
             @SerializedName("bhd")
-            val bhd: Long?, // 9117979024
+            val bhd: Double?, // 9117979024
             @SerializedName("bits")
-            val bits: Long?, // 535809644269
+            val bits: Double?, // 535809644269
             @SerializedName("bmd")
-            val bmd: Long?, // 24193321546
+            val bmd: Double?, // 24193321546
             @SerializedName("bnb")
-            val bnb: Long?, // 75957294
+            val bnb: Double?, // 75957294
             @SerializedName("brl")
-            val brl: Long?, // 119127915293
+            val brl: Double?, // 119127915293
             @SerializedName("btc")
-            val btc: Long?, // 535810
+            val btc: Double?, // 535810
             @SerializedName("cad")
-            val cad: Long?, // 32241423505
+            val cad: Double?, // 32241423505
             @SerializedName("chf")
-            val chf: Long?, // 20571024864
+            val chf: Double?, // 20571024864
             @SerializedName("clp")
-            val clp: Long?, // 21410019062173
+            val clp: Double?, // 21410019062173
             @SerializedName("cny")
-            val cny: Long?, // 171719357670
+            val cny: Double?, // 171719357670
             @SerializedName("czk")
-            val czk: Long?, // 544323847932
+            val czk: Double?, // 544323847932
             @SerializedName("dkk")
-            val dkk: Long?, // 164649851374
+            val dkk: Double?, // 164649851374
             @SerializedName("dot")
-            val dot: Long?, // 2855420502
+            val dot: Double?, // 2855420502
             @SerializedName("eos")
-            val eos: Long?, // 27811417961
+            val eos: Double?, // 27811417961
             @SerializedName("eth")
-            val eth: Long?, // 10214032
+            val eth: Double?, // 10214032
             @SerializedName("eur")
-            val eur: Long?, // 22080760709
+            val eur: Double?, // 22080760709
             @SerializedName("gbp")
-            val gbp: Long?, // 19132489965
+            val gbp: Double?, // 19132489965
             @SerializedName("gel")
-            val gel: Long?, // 64838101743
+            val gel: Double?, // 64838101743
             @SerializedName("hkd")
-            val hkd: Long?, // 188966074994
+            val hkd: Double?, // 188966074994
             @SerializedName("huf")
-            val huf: Long?, // 8417032499709
+            val huf: Double?, // 8417032499709
             @SerializedName("idr")
-            val idr: Long?, // 375492731641695
+            val idr: Double?, // 375492731641695
             @SerializedName("ils")
-            val ils: Long?, // 87988255651
+            val ils: Double?, // 87988255651
             @SerializedName("inr")
-            val inr: Long?, // 2014316573075
+            val inr: Double?, // 2014316573075
             @SerializedName("jpy")
-            val jpy: Long?, // 3449483786038
+            val jpy: Double?, // 3449483786038
             @SerializedName("krw")
-            val krw: Long?, // 31655875737071
+            val krw: Double?, // 31655875737071
             @SerializedName("kwd")
-            val kwd: Long?, // 7440970555
+            val kwd: Double?, // 7440970555
             @SerializedName("link")
-            val link: Long?, // 1571724272
+            val link: Double?, // 1571724272
             @SerializedName("lkr")
-            val lkr: Long?, // 7796196764328
+            val lkr: Double?, // 7796196764328
             @SerializedName("ltc")
-            val ltc: Long?, // 330725930
+            val ltc: Double?, // 330725930
             @SerializedName("mmk")
-            val mmk: Long?, // 50843483435369
+            val mmk: Double?, // 50843483435369
             @SerializedName("mxn")
-            val mxn: Long?, // 411916774889
+            val mxn: Double?, // 411916774889
             @SerializedName("myr")
-            val myr: Long?, // 112172335348
+            val myr: Double?, // 112172335348
             @SerializedName("ngn")
-            val ngn: Long?, // 21414234700066
+            val ngn: Double?, // 21414234700066
             @SerializedName("nok")
-            val nok: Long?, // 250601682571
+            val nok: Double?, // 250601682571
             @SerializedName("nzd")
-            val nzd: Long?, // 38645637651
+            val nzd: Double?, // 38645637651
             @SerializedName("php")
-            val php: Long?, // 1345922912637
+            val php: Double?, // 1345922912637
             @SerializedName("pkr")
-            val pkr: Long?, // 6742973316964
+            val pkr: Double?, // 6742973316964
             @SerializedName("pln")
-            val pln: Long?, // 96403926744
+            val pln: Double?, // 96403926744
             @SerializedName("rub")
-            val rub: Long?, // 2208789677078
+            val rub: Double?, // 2208789677078
             @SerializedName("sar")
-            val sar: Long?, // 90731028321
+            val sar: Double?, // 90731028321
             @SerializedName("sats")
-            val sats: Long?, // 53580964426884
+            val sats: Double?, // 53580964426884
             @SerializedName("sek")
-            val sek: Long?, // 246726589872
+            val sek: Double?, // 246726589872
             @SerializedName("sgd")
-            val sgd: Long?, // 32089779765
+            val sgd: Double?, // 32089779765
             @SerializedName("thb")
-            val thb: Long?, // 829371255921
+            val thb: Double?, // 829371255921
             @SerializedName("try")
-            val tryX: Long?, // 720423890334
+            val tryX: Double?, // 720423890334
             @SerializedName("twd")
-            val twd: Long?, // 749445835961
+            val twd: Double?, // 749445835961
             @SerializedName("uah")
-            val uah: Long?, // 923809039809
+            val uah: Double?, // 923809039809
             @SerializedName("usd")
-            val usd: Long?, // 24193321546
+            val usd: Double?, // 24193321546
             @SerializedName("vef")
-            val vef: Long?, // 2422477286
+            val vef: Double?, // 2422477286
             @SerializedName("vnd")
-            val vnd: Long?, // 589865287870966
+            val vnd: Double?, // 589865287870966
             @SerializedName("xag")
-            val xag: Long?, // 1029606072
+            val xag: Double?, // 1029606072
             @SerializedName("xau")
-            val xau: Long?, // 11736422
+            val xau: Double?, // 11736422
             @SerializedName("xdr")
-            val xdr: Long?, // 18045556608
+            val xdr: Double?, // 18045556608
             @SerializedName("xlm")
-            val xlm: Long?, // 184775012954
+            val xlm: Double?, // 184775012954
             @SerializedName("xrp")
-            val xrp: Long?, // 38303370612
+            val xrp: Double?, // 38303370612
             @SerializedName("yfi")
-            val yfi: Long?, // 2932995
+            val yfi: Double?, // 2932995
             @SerializedName("zar")
-            val zar: Long? // 449383689722
+            val zar: Double? // 449383689722
         )
     }
 

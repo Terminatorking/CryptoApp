@@ -21,7 +21,7 @@ class ResponseCoinsMarket : ArrayList<ResponseCoinsMarket.ResponseCoinsMarketIte
         @SerializedName("current_price")
         val currentPrice: Double?, // 2266.96
         @SerializedName("fully_diluted_valuation")
-        val fullyDilutedValuation: Long?, // 945008291830
+        val fullyDilutedValuation: Double?, // 945008291830
         @SerializedName("high_24h")
         val high24h: Double?, // 2276.76
         @SerializedName("id")
@@ -33,7 +33,7 @@ class ResponseCoinsMarket : ArrayList<ResponseCoinsMarket.ResponseCoinsMarketIte
         @SerializedName("low_24h")
         val low24h: Double?, // 2170.31
         @SerializedName("market_cap")
-        val marketCap: Long?, // 881688236238
+        val marketCap: Double?, // 881688236238
         @SerializedName("market_cap_change_24h")
         val marketCapChange24h: Double?, // -734590772.1876068
         @SerializedName("market_cap_change_percentage_24h")
@@ -57,7 +57,7 @@ class ResponseCoinsMarket : ArrayList<ResponseCoinsMarket.ResponseCoinsMarketIte
         @SerializedName("total_supply")
         val totalSupply: Double?, // 120184188.645257
         @SerializedName("total_volume")
-        val totalVolume: Long? // 25491516425
+        val totalVolume: Double? // 25491516425
     ) {
         data class Roi(
             @SerializedName("currency")
