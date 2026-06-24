@@ -9,15 +9,13 @@ import dagger.hilt.components.SingletonComponent
 import ghazimoradi.soheil.cryptoapp.data.network.ApiServices
 import ghazimoradi.soheil.cryptoapp.utils.BASE_URL
 import ghazimoradi.soheil.cryptoapp.utils.CONNECTION_TIME
-import ghazimoradi.soheil.cryptoapp.utils.NAMED_PING
-import ghazimoradi.soheil.cryptoapp.utils.PING_INTERVAL
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
 import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
-import javax.inject.Named
 import javax.inject.Singleton
 
 @Module
@@ -44,14 +42,14 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideClient(
-        timeout: Long, @Named(NAMED_PING) ping: Long, interceptor: HttpLoggingInterceptor
+        timeout: Long, interceptor: HttpLoggingInterceptor
     ) = OkHttpClient.Builder()
         .addInterceptor(interceptor)
         .writeTimeout(timeout, TimeUnit.SECONDS)
         .readTimeout(timeout, TimeUnit.SECONDS)
         .connectTimeout(timeout, TimeUnit.SECONDS)
         .retryOnConnectionFailure(true)
-        .pingInterval(ping, TimeUnit.SECONDS)
+        .protocols(listOf(Protocol.HTTP_1_1))
         .build()
 
     @Provides
@@ -63,9 +61,4 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideTimeout() = CONNECTION_TIME
-
-    @Provides
-    @Singleton
-    @Named(NAMED_PING)
-    fun providePingInterval() = PING_INTERVAL
 }
