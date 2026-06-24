@@ -91,7 +91,7 @@ class DetailFragment : BaseFragment<FragmentDetailBinding>() {
 
             nameTxt.text = "${detail.name} (${detail.symbol})"
             GenesisDate.text = "${getString(genesisDate)} : ${detail.genesisDate}"
-            detail.categories?.let { categoryDate.text = "${getString(category)} : ${it[0]}" }
+            detail.categories?.firstOrNull()?.let { categoryDate.text = "${getString(category)} : $it" }
 
             detail.description?.en?.let {
                 val descFormatter = fromHtml(it, FROM_HTML_MODE_COMPACT)
@@ -142,38 +142,30 @@ class DetailFragment : BaseFragment<FragmentDetailBinding>() {
             }
 
             detail.links?.let { links ->
-                if (links.homepage != null) {
-                    links.homepage[0]?.let { link ->
-                        homePageTxt.apply {
-                            text = link
-                            setOnClickListener { requireContext().openBrowser(link) }
-                        }
+                links.homepage?.firstOrNull()?.let { link ->
+                    homePageTxt.apply {
+                        text = link
+                        setOnClickListener { requireContext().openBrowser(link) }
                     }
-                } else {
+                } ?: run {
                     homePageLay.isVisible = false
                 }
 
-                if (links.officialForumUrl != null) {
-                    links.officialForumUrl[0]?.let { link ->
-                        officialFormTxt.apply {
-                            text = link
-                            setOnClickListener { requireContext().openBrowser(link) }
-                        }
+                links.officialForumUrl?.firstOrNull()?.let { link ->
+                    officialFormTxt.apply {
+                        text = link
+                        setOnClickListener { requireContext().openBrowser(link) }
                     }
-                } else {
+                } ?: run {
                     officialFormLay.isVisible = false
                 }
 
-                if (links.reposUrl != null) {
-                    links.reposUrl.github?.let { github ->
-                        github[0]?.let { link ->
-                            githubTxt.apply {
-                                text = link
-                                setOnClickListener { requireContext().openBrowser(link) }
-                            }
-                        }
+                links.reposUrl?.github?.firstOrNull()?.let { link ->
+                    githubTxt.apply {
+                        text = link
+                        setOnClickListener { requireContext().openBrowser(link) }
                     }
-                } else {
+                } ?: run {
                     githubLay.isVisible = false
                 }
             }
