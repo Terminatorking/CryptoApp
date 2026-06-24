@@ -7,14 +7,12 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.viewbinding.ViewBinding
-import dagger.hilt.android.AndroidEntryPoint
+import ghazimoradi.soheil.cryptoapp.R.string.checkYourNetwork
 import ghazimoradi.soheil.cryptoapp.utils.network.NetworkChecker
 import ghazimoradi.soheil.cryptoapp.utils.showSnackBar
-import ghazimoradi.soheil.cryptoapp.R.string.checkYourNetwork
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@AndroidEntryPoint
 abstract class BaseFragment<T : ViewBinding> : Fragment() {
 
     protected abstract val bindingInflater: (inflater: LayoutInflater) -> T

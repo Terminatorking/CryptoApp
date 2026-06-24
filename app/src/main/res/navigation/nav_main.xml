@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/mainFragment"
-        android:name="ghazimoradi.soheil.cryptoapp.ui.fragments.MainFragment"
+        android:name="ghazimoradi.soheil.cryptoapp.ui.fragments.main.MainFragment"
         android:label="MainFragment"
         tools:layout="@layout/fragment_main">
         <action
@@ -17,7 +17,7 @@
 
     <fragment
         android:id="@+id/detailFragment"
-        android:name="ghazimoradi.soheil.cryptoapp.ui.fragments.DetailFragment"
+        android:name="ghazimoradi.soheil.cryptoapp.ui.fragments.detail.DetailFragment"
         android:label="DetailFragment"
         tools:layout="@layout/fragment_detail">
         <argument
