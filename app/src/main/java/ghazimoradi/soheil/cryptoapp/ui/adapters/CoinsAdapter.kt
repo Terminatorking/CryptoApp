@@ -1,7 +1,6 @@
 package ghazimoradi.soheil.cryptoapp.ui.adapters
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.graphics.Color.TRANSPARENT
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -19,8 +18,9 @@ import ghazimoradi.soheil.cryptoapp.utils.chartColorLine
 import ghazimoradi.soheil.cryptoapp.utils.doublePairs
 import ghazimoradi.soheil.cryptoapp.utils.loadImage
 import ghazimoradi.soheil.cryptoapp.utils.moneySeparating
+import javax.inject.Inject
 
-class CoinsAdapter(private val context: Context) : Adapter<CoinsAdapter.CoinsViewModel>() {
+class CoinsAdapter @Inject constructor() : Adapter<CoinsAdapter.CoinsViewModel>() {
 
     private var items: List<ResponseCoinsMarketItem> = emptyList()
 

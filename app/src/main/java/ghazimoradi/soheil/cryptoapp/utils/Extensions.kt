@@ -61,12 +61,9 @@ fun View.isVisible(
     }
 }
 
-fun openBrowser(
-    context: Context,
-    link: String,
-) {
+fun Context.openBrowser(link: String) {
     val intent = Intent(Intent.ACTION_VIEW, link.toUri())
-    ContextCompat.startActivity(context, intent, null)
+    startActivity(intent)
 }
 
 fun Int.moneySeparating(): String {

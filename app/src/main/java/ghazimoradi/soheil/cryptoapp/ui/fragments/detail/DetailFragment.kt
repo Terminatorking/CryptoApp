@@ -146,7 +146,7 @@ class DetailFragment : BaseFragment<FragmentDetailBinding>() {
                     links.homepage[0]?.let { link ->
                         homePageTxt.apply {
                             text = link
-                            setOnClickListener { openBrowser(requireContext(), link) }
+                            setOnClickListener { requireContext().openBrowser(link) }
                         }
                     }
                 } else {
@@ -157,7 +157,7 @@ class DetailFragment : BaseFragment<FragmentDetailBinding>() {
                     links.officialForumUrl[0]?.let { link ->
                         officialFormTxt.apply {
                             text = link
-                            setOnClickListener { openBrowser(requireContext(), link) }
+                            setOnClickListener { requireContext().openBrowser(link) }
                         }
                     }
                 } else {
@@ -169,7 +169,7 @@ class DetailFragment : BaseFragment<FragmentDetailBinding>() {
                         github[0]?.let { link ->
                             githubTxt.apply {
                                 text = link
-                                setOnClickListener { openBrowser(requireContext(), link) }
+                                setOnClickListener { requireContext().openBrowser(link) }
                             }
                         }
                     }
