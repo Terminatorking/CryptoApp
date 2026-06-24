@@ -68,7 +68,7 @@ class DetailFragment : BaseFragment<FragmentDetailBinding>() {
                 detailViewModel.state.collect { state ->
                     when (state) {
                         is Idle -> {}
-                        is Loading -> loading.isVisible = true
+                        is Loading -> loading.isVisible(true, container)
                         is Error -> {
                             loading.isVisible(false, container)
                             state.error?.let {
@@ -91,7 +91,9 @@ class DetailFragment : BaseFragment<FragmentDetailBinding>() {
 
             nameTxt.text = "${detail.name} (${detail.symbol})"
             GenesisDate.text = "${getString(genesisDate)} : ${detail.genesisDate}"
-            detail.categories?.firstOrNull()?.let { categoryDate.text = "${getString(category)} : $it" }
+
+            detail.categories?.firstOrNull()
+                ?.let { categoryDate.text = "${getString(category)} : $it" }
 
             detail.description?.en?.let {
                 val descFormatter = fromHtml(it, FROM_HTML_MODE_COMPACT)
