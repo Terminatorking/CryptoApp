@@ -1,10 +1,13 @@
 package ghazimoradi.soheil.cryptoapp.di
 
+import android.content.Context
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import ghazimoradi.soheil.cryptoapp.utils.network.CheckInternetConnection
 import io.github.inflationx.calligraphy3.CalligraphyConfig
 import io.github.inflationx.calligraphy3.CalligraphyInterceptor
 import io.github.inflationx.viewpump.ViewPump
@@ -32,4 +35,11 @@ object AppModule {
                 )
             ).build()
     }
+
+    @Provides
+    @Singleton
+    fun provideCheckInternetHelper(
+        @ApplicationContext context: Context
+    ): CheckInternetConnection = CheckInternetConnection(context)
+
 }
