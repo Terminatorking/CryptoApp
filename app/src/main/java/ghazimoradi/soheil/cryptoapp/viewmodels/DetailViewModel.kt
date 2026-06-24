@@ -44,16 +44,20 @@ class DetailViewModel @Inject constructor(
 
     private fun fetchingCoinDetail(id: String) = viewModelScope.launch {
         _state.emit(Loading)
-        val response = repository.getCoinDetail(id)
-        if (response.isSuccessful) {
-            response.body()?.let {
-                LoadCoinDetail(it)
-            }?.let {
-                _state.emit(it)
+        try {
+            val response = repository.getCoinDetail(id)
+            if (response.isSuccessful) {
+                response.body()?.let {
+                    LoadCoinDetail(it)
+                }?.let {
+                    _state.emit(it)
+                }
+            } else {
+                val error = ErrorResponse(response).generateResponse()
+                _state.emit(error)
             }
-        } else {
-            val error = ErrorResponse(response).generateResponse()
-            _state.emit(error)
+        } catch (e: Exception) {
+            _state.emit(Error(e.message))
         }
     }
 }

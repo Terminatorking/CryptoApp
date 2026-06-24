@@ -47,64 +47,80 @@ class MainViewModel @Inject constructor(
     }
 
     private fun fetchingCoinsList() = viewModelScope.launch {
-        val response = repository.getCoinsList()
-        if (response.isSuccessful) {
-            response.body()?.let {
-                LoadCoinsList(it)
-            }?.let {
-                _state.emit(it)
+        try {
+            val response = repository.getCoinsList()
+            if (response.isSuccessful) {
+                response.body()?.let {
+                    LoadCoinsList(it)
+                }?.let {
+                    _state.emit(it)
+                }
+            } else {
+                val error = ErrorResponse(response).generateResponse()
+                _state.emit(error)
             }
-        } else {
-            val error = ErrorResponse(response).generateResponse()
-            _state.emit(error)
+        } catch (e: Exception) {
+            _state.emit(Error(e.message))
         }
     }
 
     private fun fetchingSupportedCurrencies() = viewModelScope.launch {
-        val response = repository.getSupportedCurrencies()
-        if (response.isSuccessful) {
-            response.body()?.let {
-                LoadSupportedCurrencies(it)
-            }?.let {
-                _state.emit(it)
+        try {
+            val response = repository.getSupportedCurrencies()
+            if (response.isSuccessful) {
+                response.body()?.let {
+                    LoadSupportedCurrencies(it)
+                }?.let {
+                    _state.emit(it)
+                }
+            } else {
+                val error = ErrorResponse(response).generateResponse()
+                _state.emit(error)
             }
-        } else {
-            val error = ErrorResponse(response).generateResponse()
-            _state.emit(error)
+        } catch (e: Exception) {
+            _state.emit(Error(e.message))
         }
     }
 
     private fun fetchingCoinPrice(id: String, currency: String) = viewModelScope.launch {
         _state.emit(LoadingCoinPrice)
-        val response = repository.getCoinPrice(id, currency)
-        if (response.isSuccessful) {
-            val responseData = response.body()
-            responseData?.let {
-                val coinInfo = it[id]?.get(currency)
-                coinInfo?.let { info ->
-                    LoadCoinPrice(info)
-                }?.let { price ->
-                    _state.emit(price)
+        try {
+            val response = repository.getCoinPrice(id, currency)
+            if (response.isSuccessful) {
+                val responseData = response.body()
+                responseData?.let {
+                    val coinInfo = it[id]?.get(currency)
+                    coinInfo?.let { info ->
+                        LoadCoinPrice(info)
+                    }?.let { price ->
+                        _state.emit(price)
+                    }
                 }
+            } else {
+                val error = ErrorResponse(response).generateResponse()
+                _state.emit(error)
             }
-        } else {
-            val error = ErrorResponse(response).generateResponse()
-            _state.emit(error)
+        } catch (e: Exception) {
+            _state.emit(Error(e.message))
         }
     }
 
     private fun fetchingCoinsMarkets() = viewModelScope.launch {
         _state.emit(Loading)
-        val response = repository.getCoinsMarkets()
-        if (response.isSuccessful) {
-            response.body()?.let {
-                LoadCoinsMarkets(it)
-            }?.let {
-                _state.emit(it)
+        try {
+            val response = repository.getCoinsMarkets()
+            if (response.isSuccessful) {
+                response.body()?.let {
+                    LoadCoinsMarkets(it)
+                }?.let {
+                    _state.emit(it)
+                }
+            } else {
+                val error = ErrorResponse(response).generateResponse()
+                _state.emit(error)
             }
-        } else {
-            val error = ErrorResponse(response).generateResponse()
-            _state.emit(error)
+        } catch (e: Exception) {
+            _state.emit(Error(e.message))
         }
     }
 

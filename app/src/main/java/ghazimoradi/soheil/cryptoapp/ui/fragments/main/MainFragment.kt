@@ -4,12 +4,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ArrayAdapter
-import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import dagger.hilt.android.AndroidEntryPoint
+import ghazimoradi.soheil.cryptoapp.R.layout.dropdown_menu_popup_item
 import ghazimoradi.soheil.cryptoapp.data.models.main.ResponseCoinsList
+import ghazimoradi.soheil.cryptoapp.data.models.main.ResponseCoinsMarket
+import ghazimoradi.soheil.cryptoapp.data.models.main.ResponseSupportedCurrencies
 import ghazimoradi.soheil.cryptoapp.databinding.FragmentMainBinding
 import ghazimoradi.soheil.cryptoapp.ui.adapters.CoinsAdapter
 import ghazimoradi.soheil.cryptoapp.ui.fragments.main.MainIntent.*
@@ -18,13 +20,10 @@ import ghazimoradi.soheil.cryptoapp.utils.base.BaseState.Main.*
 import ghazimoradi.soheil.cryptoapp.utils.base.BaseFragment
 import ghazimoradi.soheil.cryptoapp.utils.doWorkOnLifecycle
 import ghazimoradi.soheil.cryptoapp.utils.isVisible
+import ghazimoradi.soheil.cryptoapp.utils.setupRecyclerview
 import ghazimoradi.soheil.cryptoapp.utils.showSnackBar
 import ghazimoradi.soheil.cryptoapp.viewmodels.MainViewModel
 import javax.inject.Inject
-import ghazimoradi.soheil.cryptoapp.R.layout.dropdown_menu_popup_item
-import ghazimoradi.soheil.cryptoapp.data.models.main.ResponseCoinsMarket
-import ghazimoradi.soheil.cryptoapp.data.models.main.ResponseSupportedCurrencies
-import ghazimoradi.soheil.cryptoapp.utils.setupRecyclerview
 
 @AndroidEntryPoint
 class MainFragment : BaseFragment<FragmentMainBinding>() {
@@ -78,17 +77,24 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
                         }
 
                         is Error -> {
+                            coinsMarketLoading.isVisible(false, coinsMarketList)
                             state.error?.let {
                                 root.showSnackBar(it)
                             }
                         }
 
                         is LoadCoinsList -> initCoinsSpinner(state.coinsList)
+
                         is LoadSupportedCurrencies -> initSupportedSpinner(state.supportedList)
+
                         is LoadingCoinPrice -> exchangeLoading.isVisible(true, exchangePriceTxt)
+
                         is LoadCoinPrice -> initCoinPrice(state.price)
+
                         is LoadCoinsMarkets -> initCoinsMarketRecyclerView(state.coinsMarkets)
+
                         is NavigateToDetail -> navigateToDetail(state.id)
+
                         else -> {}
                     }
                 }
