@@ -67,11 +67,11 @@ fun Int.moneySeparating(): String {
 }
 
 fun List<Double?>?.doublePairs(): List<Pair<String, Float>> {
-    return this!!.map {
+    return this?.filterNotNull()?.map {
         val s = it.toString()
-        val f = it!!.toFloat()
+        val f = it.toFloat()
         Pair(s, f)
-    }
+    } ?: emptyList()
 }
 
 fun Double.showTwoDecimal(): String {

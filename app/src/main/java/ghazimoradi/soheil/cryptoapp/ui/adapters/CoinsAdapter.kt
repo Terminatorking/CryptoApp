@@ -4,11 +4,11 @@ import android.graphics.Color.TRANSPARENT
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil.calculateDiff
 import androidx.recyclerview.widget.RecyclerView.Adapter
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
+import androidx.core.view.isVisible
 import ghazimoradi.soheil.cryptoapp.R.color.goldenrod
 import ghazimoradi.soheil.cryptoapp.R.color.goldenrodAlpha
 import ghazimoradi.soheil.cryptoapp.R.color.turquoise
@@ -25,19 +25,17 @@ import ghazimoradi.soheil.cryptoapp.utils.moneySeparating
 
 class CoinsAdapter(private val context: Context) : Adapter<CoinsAdapter.CoinsViewModel>() {
 
-    private lateinit var binding: ItemCoinsMarketBinding
-
     private var items: List<ResponseCoinsMarketItem> = emptyList()
 
     private var onItemClickListener: ((ResponseCoinsMarketItem) -> Unit)? = null
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CoinsViewModel {
-        binding = ItemCoinsMarketBinding.inflate(
+        val binding = ItemCoinsMarketBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
             false,
         )
-        return CoinsViewModel(binding.root)
+        return CoinsViewModel(binding)
     }
 
     override fun onBindViewHolder(holder: CoinsViewModel, position: Int) {
@@ -51,7 +49,7 @@ class CoinsAdapter(private val context: Context) : Adapter<CoinsAdapter.CoinsVie
 
     override fun getItemId(position: Int) = position.toLong()
 
-    inner class CoinsViewModel(view: View) : ViewHolder(view) {
+    inner class CoinsViewModel(private val binding: ItemCoinsMarketBinding) : ViewHolder(binding.root) {
         @SuppressLint("SetTextI18n")
         fun bindData(model: ResponseCoinsMarketItem) {
             binding.apply {
@@ -68,7 +66,12 @@ class CoinsAdapter(private val context: Context) : Adapter<CoinsAdapter.CoinsVie
                     }
                     animation.duration = 800
                     val charData = model.sparklineIn7d?.price?.dropLast(100).doublePairs()
-                    animate(charData)
+                    if (charData.isNotEmpty()) {
+                        isVisible = true
+                        animate(charData)
+                    } else {
+                        isVisible = false
+                    }
                 }
 
                 changeTxt.apply {
